@@ -1,0 +1,200 @@
+/* Services Page Specific Styles */
+
+/* Services Detail Section */
+.services-detail-section {
+  background: #f8f9fa;
+}
+
+.service-detail-card {
+  background: white;
+  margin-bottom: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.service-detail-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.service-detail-content {
+  display: flex;
+  align-items: center;
+  min-height: 400px;
+}
+
+.service-detail-content.reverse {
+  flex-direction: row-reverse;
+}
+
+.service-detail-image {
+  flex: 1;
+  padding: 40px;
+}
+
+.service-detail-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.service-detail-card:hover .service-detail-image img {
+  transform: scale(1.02);
+}
+
+.service-detail-info {
+  flex: 1;
+  padding: 40px;
+}
+
+.service-detail-title {
+  font-size: 32px;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  font-weight: 700;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.service-detail-description {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.service-detail-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.service-detail-features li {
+  padding: 10px 0;
+  color: #555;
+  position: relative;
+  padding-left: 25px;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+.service-detail-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #27ae60;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.service-detail-features li:hover {
+  color: #3498db;
+  transform: translateX(5px);
+}
+
+/* CTA Buttons Override for Services */
+.service-detail-info .btn {
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.service-detail-info .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* CTA Section Overrides */
+.cta-buttons .btn {
+  background: white;
+  color: #e74c3c;
+  border: 2px solid white;
+  padding: 15px 30px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.cta-buttons .btn:hover {
+  background: transparent;
+  color: white;
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+.cta-buttons .btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.cta-buttons .btn-secondary:hover {
+  background: white;
+  color: #e74c3c;
+}
+
+/* Responsive Design for Services */
+@media (max-width: 768px) {
+  .service-detail-content {
+    flex-direction: column;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .service-detail-content.reverse {
+    flex-direction: column;
+  }
+
+  .service-detail-image,
+  .service-detail-info {
+    padding: 30px 20px;
+  }
+
+  .service-detail-title {
+    font-size: 28px;
+  }
+
+  .service-detail-description {
+    font-size: 15px;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .cta-buttons .btn {
+    width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-detail-image,
+  .service-detail-info {
+    padding: 20px 15px;
+  }
+
+  .service-detail-title {
+    font-size: 24px;
+  }
+
+  .service-detail-description {
+    font-size: 14px;
+  }
+
+  .service-detail-features li {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+}

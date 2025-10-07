@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Employa Technologies Services - Startup Consultancy, Funding, Office Computerization & IT Security Solutions"
+    />
+    <meta
+      name="keywords"
+      content="startup consultancy, startup funding, office computerization, IT security, digital solutions"
+    />
+    <title>Our Services - Employa Technologies</title>
+
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/services.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" id="header">
+      <!-- Main Header -->
+      <!-- Main Header -->
+      <div class="main-header">
+        <div class="container">
+          <div class="header-content">
+            <div class="logo">
+              <a href="index.html" class="logo-container">
+                <div class="logo-circle has-img">
+                  <img
+                    src="images/logo.png"
+                    alt="Employa Technologies logo"
+                    class="logo-image"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='images/logo.svg'"
+                  />
+                </div>
+              </a>
+            </div>
+
+            <nav class="nav" id="nav">
+              <ul class="nav-list">
+                <li class="nav-item">
+                  <a href="index.html" class="nav-link">HOME</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <button
+                    class="nav-link dropdown-toggle active"
+                    id="servicesDropdown"
+                  >
+                    SERVICES ▼
+                  </button>
+                  <ul class="dropdown-menu" id="servicesMenu">
+                    <li>
+                      <a href="services.html" class="dropdown-link"
+                        >All Services</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#startup-consultancy" class="dropdown-link"
+                        >Startup Consultancy</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#startup-funding" class="dropdown-link"
+                        >Startup Funding</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#office-computerization" class="dropdown-link"
+                        >Office Computerization</a
+                      >
+                    </li>
+                    <li>
+                      <a href="#it-security" class="dropdown-link"
+                        >IT Security</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a href="portfolio.html" class="nav-link">PORTFOLIO</a>
+                </li>
+                <li class="nav-item">
+                  <a href="pricing.html" class="nav-link">PRICING</a>
+                </li>
+                <li class="nav-item">
+                  <a href="contact.html" class="nav-link">CONTACT US</a>
+                </li>
+              </ul>
+            </nav>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="search-icon">🔍</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Header -->
+      <section
+        class="page-header"
+        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+      >
+        <div class="container">
+          <h1 class="page-title fade-in">Our Services</h1>
+          <p class="page-subtitle slide-up">
+            Comprehensive IT Solutions & Startup Consultancy Services
+          </p>
+        </div>
+      </section>
+
+      <!-- Services Detail Section -->
+      <section class="services-detail-section section-spacing">
+        <div class="container">
+          <!-- Startup Consultancy -->
+          <div class="service-detail-card fade-in" id="startup-consultancy">
+            <div class="service-detail-content">
+              <div class="service-detail-image">
+                <img
+                  src="images/Startup Consultancy.png"
+                  alt="Startup Consultancy"
+                  loading="lazy"
+                />
+              </div>
+              <div class="service-detail-info">
+                <h2 class="service-detail-title">Startup Consultancy</h2>
+                <p class="service-detail-description">
+                  We provide comprehensive startup consultancy services to help
+                  entrepreneurs transform their ideas into successful
+                  businesses. Our expert team guides you through every step of
+                  the startup journey.
+                </p>
+                <ul class="service-detail-features">
+                  <li>Startup Project Plan in 2 Days</li>
+                  <li>Startup Registration in 2 Days</li>
+                  <li>Startup Team Building</li>
+                  <li>Income & Expense Model</li>
+                  <li>Startup Pitch & Presentation</li>
+                  <li>Growth & Development Strategy</li>
+                </ul>
+                <button
+                  class="btn btn-primary"
+                  onclick="EmployaUtils.navigateToPage('contact.html')"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Startup Funding -->
+          <div class="service-detail-card fade-in" id="startup-funding">
+            <div class="service-detail-content reverse">
+              <div class="service-detail-image">
+                <img
+                  src="images/Startup Funding.png"
+                  alt="Startup Funding"
+                  loading="lazy"
+                />
+              </div>
+              <div class="service-detail-info">
+                <h2 class="service-detail-title">Startup Funding</h2>
+                <p class="service-detail-description">
+                  Secure the funding your startup needs to grow and scale. We
+                  connect you with investors and help you prepare compelling
+                  pitches that get results.
+                </p>
+                <ul class="service-detail-features">
+                  <li>Startup Plan Evaluation</li>
+                  <li>Projected Profit Evaluation</li>
+                  <li>Traction & Team Strength Assessment</li>
+                  <li>Funding Terms & Conditions</li>
+                  <li>Investor Pitching</li>
+                  <li>Seed Funding or Phase Funding</li>
+                </ul>
+                <button
+                  class="btn btn-secondary"
+                  onclick="EmployaUtils.navigateToPage('contact.html')"
+                >
+                  Get Started
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Office Computerization -->
+          <div class="service-detail-card fade-in" id="office-computerization">
+            <div class="service-detail-content">
+              <div class="service-detail-image">
+                <img
+                  src="images/Office Computerization.png"
+                  alt="Office Computerization"
+                  loading="lazy"
+                />
+              </div>
+              <div class="service-detail-info">
+                <h2 class="service-detail-title">Office Computerization</h2>
+                <p class="service-detail-description">
+                  Transform your office with modern technology solutions. From
+                  infrastructure setup to digital marketing, we provide complete
+                  office computerization services.
+                </p>
+                <ul class="service-detail-features">
+                  <li>Office Infrastructure Setup Plan</li>
+                  <li>Hardware, Software, Networks</li>
+                  <li>Web Design, Logo & Graphics</li>
+                  <li>Ecommerce, SEO, SMO</li>
+                  <li>Audio-Visual Presentations</li>
+                  <li>Digital & Social Media Marketing</li>
+                </ul>
+                <button
+                  class="btn btn-primary"
+                  onclick="EmployaUtils.navigateToPage('contact.html')"
+                >
+                  Explore Solutions
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- IT Security -->
+          <div class="service-detail-card fade-in" id="it-security">
+            <div class="service-detail-content reverse">
+              <div class="service-detail-image">
+                <img
+                  src="images/IT Security.png"
+                  alt="IT Security"
+                  loading="lazy"
+                />
+              </div>
+              <div class="service-detail-info">
+                <h2 class="service-detail-title">IT Security</h2>
+                <p class="service-detail-description">
+                  Protect your business with comprehensive IT security
+                  solutions. We ensure your data, systems, and networks are
+                  secure from all threats.
+                </p>
+                <ul class="service-detail-features">
+                  <li>Data Backup & Recovery</li>
+                  <li>IT Physical Security</li>
+                  <li>Database & Application Security</li>
+                  <li>Network Security</li>
+                  <li>Operating System & Antivirus Security</li>
+                  <li>Internet Security Solutions</li>
+                </ul>
+                <button
+                  class="btn btn-secondary"
+                  onclick="EmployaUtils.navigateToPage('contact.html')"
+                >
+                  Secure Now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section
+        class="cta-section section-spacing"
+        style="background: linear-gradient(135deg, #e74c3c, #c0392b)"
+      >
+        <div class="container">
+          <div class="cta-content text-center">
+            <h2 class="cta-title fade-in">Ready to Get Started?</h2>
+            <p class="cta-description slide-up">
+              Contact us today to discuss your project requirements and get a
+              customized solution.
+            </p>
+            <div class="cta-buttons">
+              <button
+                class="btn btn-primary"
+                onclick="EmployaUtils.navigateToPage('contact.html')"
+              >
+                Contact Us
+              </button>
+              <button
+                class="btn btn-secondary"
+                onclick="EmployaUtils.navigateToPage('pricing.html')"
+              >
+                Get Quote
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-left">
+            <p>
+              &copy; All Rights Reserved ® Designed by Employa Technologies ©
+              2017-2025
+            </p>
+          </div>
+          <div class="footer-right">
+            <div class="social-links">
+              <a href="#" class="social-link facebook" aria-label="Facebook"
+                >📘</a
+              >
+              <a
+                href="https://wa.me/919081522111"
+                class="social-link whatsapp"
+                aria-label="WhatsApp"
+                >📱</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="whatsapp-float">
+        <a
+          href="https://wa.me/919081522111"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp-btn"
+          >📱</a
+        >
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

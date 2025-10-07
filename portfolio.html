@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Employa Technologies Portfolio - Successful Projects & Happy Clients Showcase"
+    />
+    <meta
+      name="keywords"
+      content="portfolio, projects, clients, web development, startup projects, IT solutions"
+    />
+    <title>Our Portfolio - Employa Technologies</title>
+
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/portfolio.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" id="header">
+      <!-- Main Header -->
+      <div class="main-header">
+        <div class="container">
+          <div class="header-content">
+            <div class="logo">
+              <a href="index.html" class="logo-container">
+                <div class="logo-circle has-img">
+                  <img
+                    src="images/logo.png"
+                    alt="Employa Technologies logo"
+                    class="logo-image"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='images/logo.svg'"
+                  />
+                </div>
+              </a>
+            </div>
+
+            <nav class="nav" id="nav">
+              <ul class="nav-list">
+                <li class="nav-item">
+                  <a href="index.html" class="nav-link">HOME</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <button
+                    class="nav-link dropdown-toggle"
+                    id="servicesDropdown"
+                  >
+                    SERVICES ▼
+                  </button>
+                  <ul class="dropdown-menu" id="servicesMenu">
+                    <li>
+                      <a href="services.html" class="dropdown-link"
+                        >All Services</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#startup-consultancy"
+                        class="dropdown-link"
+                        >Startup Consultancy</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#startup-funding"
+                        class="dropdown-link"
+                        >Startup Funding</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#office-computerization"
+                        class="dropdown-link"
+                        >Office Computerization</a
+                      >
+                    </li>
+                    <li>
+                      <a href="services.html#it-security" class="dropdown-link"
+                        >IT Security</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a href="portfolio.html" class="nav-link active">PORTFOLIO</a>
+                </li>
+                <li class="nav-item">
+                  <a href="pricing.html" class="nav-link">PRICING</a>
+                </li>
+                <li class="nav-item">
+                  <a href="contact.html" class="nav-link">CONTACT US</a>
+                </li>
+              </ul>
+            </nav>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="search-icon">🔍</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Header -->
+      <section
+        class="page-header"
+        style="background: linear-gradient(135deg, #9b59b6, #8e44ad)"
+      >
+        <div class="container">
+          <h1 class="page-title fade-in">Our Portfolio</h1>
+          <p class="page-subtitle slide-up">
+            Showcasing Our Successful Projects & Happy Clients
+          </p>
+        </div>
+      </section>
+
+      <!-- Portfolio Grid -->
+      <section class="portfolio-section section-spacing">
+        <div class="container">
+          <div class="portfolio-grid" id="portfolioGrid">
+            <!-- Projects will be dynamically loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section class="stats-section section-spacing">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-card fade-in js-animate">
+              <div class="stat-number" data-target="50">0+</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-card fade-in js-animate">
+              <div class="stat-number" data-target="70">0+</div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-card fade-in js-animate">
+              <div class="stat-number" data-target="15">0</div>
+              <div class="stat-label">Startup Projects</div>
+            </div>
+            <div class="stat-card fade-in js-animate">
+              <div class="stat-number" data-target="100">0%</div>
+              <div class="stat-label">Client Satisfaction</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section
+        class="cta-section section-spacing"
+        style="background: linear-gradient(135deg, #e74c3c, #c0392b)"
+      >
+        <div class="container">
+          <div class="cta-content text-center">
+            <h2 class="cta-title fade-in">Ready to Start Your Project?</h2>
+            <p class="cta-description slide-up">
+              Let's work together to bring your vision to life
+            </p>
+            <div class="cta-buttons">
+              <button
+                class="btn btn-primary"
+                onclick="EmployaUtils.navigateToPage('contact.html')"
+              >
+                Start Project
+              </button>
+              <button class="btn btn-secondary" onclick="showMoreWork()">
+                View More Work
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-left">
+            <p>
+              &copy; All Rights Reserved ® Designed by Employa Technologies ©
+              2017-2025
+            </p>
+          </div>
+          <div class="footer-right">
+            <div class="social-links">
+              <a href="#" class="social-link facebook" aria-label="Facebook"
+                >📘</a
+              >
+              <a
+                href="https://wa.me/919081522111"
+                class="social-link whatsapp"
+                aria-label="WhatsApp"
+                >📱</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="whatsapp-float">
+        <a
+          href="https://wa.me/919081522111"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp-btn"
+          >📱</a
+        >
+      </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <div class="modal-body">
+          <h3 id="modalTitle"></h3>
+          <img id="modalImage" src="" alt="" />
+          <p id="modalDescription"></p>
+          <div class="modal-features" id="modalFeatures"></div>
+          <div class="modal-actions">
+            <a id="modalLink" href="#" target="_blank" class="btn btn-primary"
+              >Visit Website</a
+            >
+            <button
+              class="btn btn-secondary"
+              onclick="EmployaUtils.navigateToPage('contact.html')"
+            >
+              Get Similar Project
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/portfolio.js"></script>
+  </body>
+</html>

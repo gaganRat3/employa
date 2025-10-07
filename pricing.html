@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Employa Technologies Pricing - Transparent Pricing for Quality Services"
+    />
+    <meta
+      name="keywords"
+      content="pricing, startup package, IT services cost, consultancy pricing, development cost"
+    />
+    <title>Pricing Plans - Employa Technologies</title>
+
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/pricing.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header" id="header">
+      <!-- Main Header -->
+      <div class="main-header">
+        <div class="container">
+          <div class="header-content">
+            <div class="logo">
+              <a href="index.html" class="logo-container">
+                <div class="logo-circle has-img">
+                  <img
+                    src="images/logo.png"
+                    alt="Employa Technologies logo"
+                    class="logo-image"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='images/logo.svg'"
+                  />
+                </div>
+              </a>
+            </div>
+
+            <nav class="nav" id="nav">
+              <ul class="nav-list">
+                <li class="nav-item">
+                  <a href="index.html" class="nav-link">HOME</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <button
+                    class="nav-link dropdown-toggle"
+                    id="servicesDropdown"
+                  >
+                    SERVICES ▼
+                  </button>
+                  <ul class="dropdown-menu" id="servicesMenu">
+                    <li>
+                      <a href="services.html" class="dropdown-link"
+                        >All Services</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#startup-consultancy"
+                        class="dropdown-link"
+                        >Startup Consultancy</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#startup-funding"
+                        class="dropdown-link"
+                        >Startup Funding</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#office-computerization"
+                        class="dropdown-link"
+                        >Office Computerization</a
+                      >
+                    </li>
+                    <li>
+                      <a href="services.html#it-security" class="dropdown-link"
+                        >IT Security</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a href="portfolio.html" class="nav-link">PORTFOLIO</a>
+                </li>
+                <li class="nav-item">
+                  <a href="pricing.html" class="nav-link active">PRICING</a>
+                </li>
+                <li class="nav-item">
+                  <a href="contact.html" class="nav-link">CONTACT US</a>
+                </li>
+              </ul>
+            </nav>
+
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <div class="search-icon">🔍</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Header -->
+      <section
+        class="page-header"
+        style="background: linear-gradient(135deg, #f39c12, #e67e22)"
+      >
+        <div class="container">
+          <h1 class="page-title fade-in">Pricing Plans</h1>
+          <p class="page-subtitle slide-up">
+            Transparent Pricing for Quality Services
+          </p>
+        </div>
+      </section>
+
+      <!-- Pricing Plans -->
+      <section class="pricing-plans-section section-spacing">
+        <div class="container">
+          <div class="pricing-grid" id="pricingGrid">
+            <!-- Pricing plans will be dynamically loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Service Pricing -->
+      <section class="service-pricing-section section-spacing">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Service Pricing</h2>
+            <p class="section-subtitle">
+              Individual service pricing for your specific needs
+            </p>
+          </div>
+          <div class="services-grid" id="servicesGrid">
+            <!-- Service pricing will be dynamically loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="faq-section section-spacing">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-grid" id="faqGrid">
+            <!-- FAQ items will be dynamically loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section
+        class="cta-section section-spacing"
+        style="background: linear-gradient(135deg, #3498db, #2980b9)"
+      >
+        <div class="container">
+          <div class="cta-content text-center">
+            <h2 class="cta-title fade-in">Ready to Get Started?</h2>
+            <p class="cta-description slide-up">
+              Contact us for a free consultation and custom quote
+            </p>
+            <div class="cta-buttons">
+              <button
+                class="btn btn-primary"
+                onclick="EmployaUtils.navigateToPage('contact.html')"
+              >
+                Get Free Quote
+              </button>
+              <button class="btn btn-secondary" onclick="scheduleCall()">
+                Schedule Call
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-left">
+            <p>
+              &copy; All Rights Reserved ® Designed by Employa Technologies ©
+              2017-2025
+            </p>
+          </div>
+          <div class="footer-right">
+            <div class="social-links">
+              <a href="#" class="social-link facebook" aria-label="Facebook"
+                >📘</a
+              >
+              <a
+                href="https://wa.me/919081522111"
+                class="social-link whatsapp"
+                aria-label="WhatsApp"
+                >📱</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="whatsapp-float">
+        <a
+          href="https://wa.me/919081522111"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="whatsapp-btn"
+          >📱</a
+        >
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/pricing.js"></script>
+  </body>
+</html>
