@@ -104,10 +104,9 @@ function initScrollAnimations() {
 function initHeroSlider() {
   const heroSlides = [
     {
-      title: "Transform Your Startup Vision",
+      title: "Build Your Vision into a Business",
       subtitle: "Into Reality",
-      description:
-        "We turn innovative ideas into successful businesses with expert guidance and comprehensive support.",
+      description: "We turn your ideas into successful businesses.",
       cta: "Start Your Journey",
       gradient: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
     },
@@ -115,15 +114,15 @@ function initHeroSlider() {
       title: "Secure Funding",
       subtitle: "For Your Dreams",
       description:
-        "Connect with investors and secure the funding you need to scale your business to new heights.",
+        "We connect you with investors to fund your business's growth.",
       cta: "Get Funding",
       gradient: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
     },
     {
-      title: "Digital Transformation",
+      title: "Enterprise Evolution",
       subtitle: "Made Simple",
       description:
-        "Modernize your business with cutting-edge technology solutions and expert IT consultancy.",
+        "Transform your business with advanced technology and expert guidance.",
       cta: "Transform Now",
       gradient: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
     },

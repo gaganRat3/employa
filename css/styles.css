@@ -1454,6 +1454,21 @@ main {
     height: 50px;
     font-size: 20px;
   }
+
+  .gp-container,
+  .gp-portfolio-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .gp-carousel {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 @media (max-width: 480px) {
@@ -1542,4 +1557,30 @@ main {
 /* Error state */
 .error {
   color: var(--primary-red);
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    width: 100vw;
+    max-width: 100vw;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-title,
+  .hero-subtitle,
+  .hero-actions,
+  .hero-stats {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
