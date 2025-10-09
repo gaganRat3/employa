@@ -44,12 +44,14 @@ function initMobileMenu() {
   const navLinks = document.querySelectorAll(".nav-link");
   navLinks.forEach((link) => {
     link.addEventListener("click", () => {
-      nav.classList.remove("nav-open");
-      const spans = mobileMenuToggle.querySelectorAll("span");
-      spans.forEach((span) => {
-        span.style.transform = "";
-        span.style.opacity = "";
-      });
+      if (nav) nav.classList.remove("nav-open");
+      if (mobileMenuToggle) {
+        const spans = mobileMenuToggle.querySelectorAll("span");
+        spans.forEach((span) => {
+          span.style.transform = "";
+          span.style.opacity = "";
+        });
+      }
     });
   });
 }

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portfolio - 3D Carousel</title>
+    <style>
+      :root {
+        --bg-top: #4aa3df;
+        --bg-bottom: #c6e0f7;
+        --card-w: 320px;
+        --card-h: 180px;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, Segoe UI, Arial, sans-serif;
+        background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+        color: #0b2a44;
+      }
+      .gp-container {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+      }
+      .gp-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 0;
+      }
+      .gp-header h1 {
+        margin: 0;
+        color: #fff;
+      }
+
+      /* Section style */
+      section.gp-portfolio-section {
+        background: transparent;
+        padding: 18px 8px 18px 8px;
+        margin: 0;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .gp-section-title {
+        color: #05263b;
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      /* Carousel root */
+      .gp-carousel {
+        --w: var(--card-w);
+        --h: var(--card-h);
+        width: 100%;
+        max-width: var(--card-w);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1200px; /* gives depth */
+        margin: 0 auto 28px;
+      }
+
+      .gp-carousel-stage {
+        width: calc(var(--w));
+        height: calc(var(--h));
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 1s cubic-bezier(0.22, 0.9, 0.32, 1);
+      }
+
+      .gp-carousel-slide {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 100%;
+        height: 100%;
+        transform-origin: center center;
+        backface-visibility: hidden;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 10px 20px rgba(11, 42, 68, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 20px;
+        font-weight: 700;
+        /* use CSS variables for transform pieces so JS can update parts without overwriting */
+        --angle: 0deg;
+        --tz: 200px;
+        --scale: 0.9;
+        /* cartwheel rotation: rotateX instead of rotateY */
+        transform: rotateX(var(--angle)) translateZ(var(--tz)) translateX(-50%)
+          translateY(-50%) scale(var(--scale));
+        transition: transform 900ms cubic-bezier(0.22, 0.9, 0.32, 1),
+          box-shadow 450ms ease, filter 450ms ease, opacity 450ms ease;
+        will-change: transform, opacity;
+      }
+
+      .gp-carousel-slide[aria-hidden="true"] {
+        opacity: 0.75;
+        filter: grayscale(0.05);
+      }
+      .gp-carousel-slide.gp-active {
+        --scale: 1.03;
+        box-shadow: 0 18px 34px rgba(11, 42, 68, 0.26);
+        z-index: 2;
+      }
+      .gp-carousel-slide.gp-inactive {
+        --scale: 0.86;
+        z-index: 1;
+      }
+
+      /* sample visuals for slides */
+      .gp-slide-1 {
+        background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+      }
+      .gp-slide-2 {
+        background: linear-gradient(135deg, #6b9bff, #7a77ff);
+      }
+      .gp-slide-3 {
+        background: linear-gradient(135deg, #6af0c4, #00c9a7);
+      }
+      .gp-slide-4 {
+        background: linear-gradient(135deg, #ffd36b, #ff8fb1);
+      }
+      .gp-slide-5 {
+        background: linear-gradient(135deg, #b28cff, #6bd6ff);
+      }
+
+      /* controls */
+      .gp-controls {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+      .gp-btn {
+        background: rgba(5, 38, 59, 0.08);
+        border: 0;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #05263b;
+      }
+      .gp-btn:focus {
+        outline: 2px solid rgba(5, 38, 59, 0.12);
+      }
+
+      /* small pager dots */
+      .gp-pager {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 8px;
+      }
+      .gp-pager button {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(5, 38, 59, 0.15);
+        border: 0;
+      }
+      .gp-pager button.gp-active {
+        background: #05263b;
+      }
+
+      /* Responsive: reduce card size on small screens */
+      @media (max-width: 780px) {
+        :root {
+          --card-w: 260px;
+          --card-h: 150px;
+        }
+      }
+      @media (max-width: 420px) {
+        :root {
+          --card-w: 220px;
+          --card-h: 130px;
+        }
+        .gp-header h1 {
+          font-size: 18px;
+        }
+      }
+
+      /* poster overlay for video slides */
+      .gp-poster-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .gp-poster-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .gp-poster-wrap video {
+        position: relative;
+        display: block;
+      }
+      /* Defensive: if a global "reveal on scroll" system (eg. .js-animate)
+         is used site-wide it can unintentionally hide the carousel. Scope
+         a small override so the gp-carousel remains visible and keeps its
+         JS-driven transforms. This only affects elements inside .gp-container.
+      */
+      .gp-container .js-animate {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gp-container">
+      <header class="gp-header">
+        <h1 style="color: #fff">Employa - Portfolio (3D Carousels)</h1>
+        <nav class="gp-nav" aria-label="main nav">
+          <!-- placeholder nav -->
+        </nav>
+      </header>
+
+      <!-- Three example sections to match the screenshot -->
+      <section class="gp-portfolio-section" id="gp-seo">
+        <h2 class="gp-section-title">
+          GOOGLE SEO<br /><small style="font-weight: 500; color: #07314a"
+            >(Feature Your Business on First Page of Google Search)</small
+          >
+        </h2>
+        <div
+          class="gp-carousel"
+          data-carousel
+          data-continuous="true"
+          data-auto="false"
+          data-continuous-speed="0"
+          data-auto-interval=""
+          data-video-paths="video/dance1.mp4,video/dance2.mp4"
+          data-poster-paths="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><rect fill='%23344' width='100%' height='100%'/><text x='50%' y='50%' fill='%23fff' font-size='48' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>dance1</text></svg>,data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><rect fill='%23557' width='100%' height='100%'/><text x='50%' y='50%' fill='%23fff' font-size='48' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>dance2</text></svg>"
+        >
+          <div class="gp-carousel-stage" data-stage></div>
+        </div>
+        <div class="gp-controls">
+          <button class="gp-btn" data-prev>&lt; Prev</button>
+          <button class="gp-btn" data-next>Next &gt;</button>
+        </div>
+        <div class="gp-pager" data-pager></div>
+      </section>
+
+      <section class="gp-portfolio-section" id="gp-logo">
+        <h2 class="gp-section-title">LOGO DESIGN & ANIMATION</h2>
+        <div
+          class="gp-carousel"
+          data-carousel
+          data-continuous="true"
+          data-auto="false"
+          data-continuous-speed="0"
+          data-auto-interval=""
+          data-video-paths="video/event.mp4"
+          data-poster-paths="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><rect fill='%23006666' width='100%' height='100%'/><text x='50%' y='50%' fill='%23fff' font-size='48' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>event</text></svg>"
+        >
+          <div class="gp-carousel-stage" data-stage></div>
+        </div>
+        <div class="gp-controls">
+          <button class="gp-btn" data-prev>&lt; Prev</button>
+          <button class="gp-btn" data-next>Next &gt;</button>
+        </div>
+        <div class="gp-pager" data-pager></div>
+      </section>
+
+      <section class="gp-portfolio-section" id="gp-trailers">
+        <h2 class="gp-section-title">TRAILERS & PROMOS</h2>
+        <div
+          class="gp-carousel"
+          data-carousel
+          data-continuous="true"
+          data-auto="false"
+          data-continuous-speed="0"
+          data-auto-interval=""
+          data-video-paths="video/event2.mp4"
+          data-poster-paths="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><rect fill='%23004488' width='100%' height='100%'/><text x='50%' y='50%' fill='%23fff' font-size='48' font-family='Arial' dominant-baseline='middle' text-anchor='middle'>event2</text></svg>"
+        >
+          <div class="gp-carousel-stage" data-stage></div>
+        </div>
+        <div class="gp-controls">
+          <button class="gp-btn" data-prev>&lt; Prev</button>
+          <button class="gp-btn" data-next>Next &gt;</button>
+        </div>
+        <div class="gp-pager" data-pager></div>
+      </section>
+
+      <footer
+        style="text-align: center; padding: 14px; color: #fff; opacity: 0.9"
+      >
+        Replace the colored slides with your images or video thumbnails. Hover
+        to pause auto-rotate.
+      </footer>
+    </div>
+
+    <script>
+      // Reusable 3D carousel initializer (namespaced for gallery)
+      (function () {
+        function createSlides(n, root) {
+          const slides = [];
+          const videoAttr = root ? root.getAttribute("data-video-paths") : null;
+          const videoList = videoAttr
+            ? videoAttr
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean)
+            : null;
+
+          if (videoList && videoList.length) {
+            const posterAttr = root.getAttribute("data-poster-paths");
+            const posterList = posterAttr
+              ? posterAttr
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+              : [];
+
+            for (let i = 0; i < Math.max(videoList.length, n); i++) {
+              const path = videoList[i % videoList.length];
+              const poster = posterList.length
+                ? posterList[i % posterList.length]
+                : null;
+              const el = document.createElement("div");
+              el.className = "gp-carousel-slide gp-video-slide";
+              el.innerHTML = `
+                <div class="gp-poster-wrap">
+                  ${
+                    poster
+                      ? `<img class="gp-poster-img" src="${poster}" alt="video poster"/>`
+                      : ""
+                  }
+                  <video data-src="${path}" preload="none" muted playsinline controls style="width:100%;height:100%;object-fit:cover;display:block"></video>
+                </div>
+              `;
+              slides.push(el);
+            }
+            return slides;
+          }
+
+          const classes = [
+            "gp-slide-1",
+            "gp-slide-2",
+            "gp-slide-3",
+            "gp-slide-4",
+            "gp-slide-5",
+          ];
+          for (let i = 0; i < n; i++) {
+            const el = document.createElement("div");
+            el.className = "gp-carousel-slide " + classes[i % classes.length];
+            el.innerHTML = `<div style="text-align:center;padding:12px"><div style="font-size:14px;opacity:.95">Sample Slide</div><div style="font-size:20px;margin-top:6px">Item ${
+              i + 1
+            }</div></div>`;
+            slides.push(el);
+          }
+          return slides;
+        }
+
+        function initCarousel(root) {
+          const stage = root.querySelector("[data-stage]");
+          const parent = root.parentElement;
+          const prev = parent.querySelector("[data-prev]");
+          const next = parent.querySelector("[data-next]");
+          const pager = parent.querySelector("[data-pager]");
+
+          const SLIDE_COUNT = 5;
+          const slides = createSlides(SLIDE_COUNT, root);
+
+          slides.forEach((s) => {
+            stage.appendChild(s);
+          });
+
+          let cardW =
+            parseFloat(getComputedStyle(stage).width) ||
+            parseFloat(
+              getComputedStyle(document.documentElement).getPropertyValue(
+                "--card-w"
+              )
+            ) ||
+            320;
+          let offsetX = Math.max(cardW * 0.65, 120);
+          let zDepth = 100;
+          let maxTilt = 28;
+
+          // build pager
+          pager.innerHTML = "";
+          for (let i = 0; i < SLIDE_COUNT; i++) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.addEventListener("click", () => {
+              setTarget(i);
+              resetAuto();
+            });
+            pager.appendChild(b);
+          }
+
+          let current = 0;
+          let currentFloat = 0;
+          const continuous = root.getAttribute("data-continuous") === "true";
+          const continuousSpeed =
+            parseFloat(root.getAttribute("data-continuous-speed")) || 0;
+
+          const defaultInterval = 1400;
+          const parsedAttr = parseInt(
+            root.getAttribute("data-auto-interval"),
+            10
+          );
+          const AUTO_INTERVAL =
+            !isNaN(parsedAttr) && parsedAttr > 100
+              ? parsedAttr
+              : defaultInterval;
+          let lastAdvance = performance.now();
+          const autoEnabled = root.getAttribute("data-auto") === "true";
+
+          function setTarget(i) {
+            current = ((i % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT;
+          }
+          function resetAuto() {
+            if (autoEnabled)
+              lastAdvance = performance.now() - AUTO_INTERVAL * 0.6;
+          }
+
+          let lastFrameTime = performance.now();
+
+          // Remove the old render function since we replaced it with renderFrame above
+
+          prev &&
+            prev.addEventListener("click", () => {
+              if (continuous) {
+                currentFloat = (currentFloat - 1 + SLIDE_COUNT) % SLIDE_COUNT;
+                current = Math.round(currentFloat);
+              } else {
+                setTarget(current - 1);
+              }
+              resetAuto();
+            });
+          next &&
+            next.addEventListener("click", () => {
+              if (continuous) {
+                currentFloat = (currentFloat + 1) % SLIDE_COUNT;
+                current = Math.round(currentFloat);
+              } else {
+                setTarget(current + 1);
+              }
+              resetAuto();
+            });
+
+          function autoTick(now) {
+            if (
+              autoEnabled &&
+              !continuous &&
+              now - lastAdvance > AUTO_INTERVAL
+            ) {
+              setTarget(current + 1);
+              lastAdvance = now;
+            }
+            if (autoEnabled) {
+              requestAnimationFrame(autoTick);
+            }
+          }
+
+          // Add hover pause functionality
+          let isPaused = false;
+          root.addEventListener("mouseenter", () => {
+            isPaused = true;
+          });
+          root.addEventListener("mouseleave", () => {
+            isPaused = false;
+          });
+
+          // Modify the render function to respect pause state
+          function renderFrame() {
+            const now = performance.now();
+            const dt = Math.max(0.001, (now - lastFrameTime) / 1000);
+            lastFrameTime = now;
+
+            if (continuous && !isPaused && continuousSpeed > 0) {
+              currentFloat =
+                (currentFloat + continuousSpeed * dt) % SLIDE_COUNT;
+              if (currentFloat < 0) currentFloat += SLIDE_COUNT;
+            } else if (!continuous) {
+              currentFloat += (current - currentFloat) * 0.16;
+            }
+
+            slides.forEach((s, i) => {
+              let raw = i - currentFloat;
+              const half = SLIDE_COUNT / 2;
+              while (raw > half) raw -= SLIDE_COUNT;
+              while (raw <= -half) raw += SLIDE_COUNT;
+              const rel = raw;
+              const tx = rel * offsetX;
+              const tz = -Math.abs(rel) * zDepth;
+              const tilt = rel * maxTilt;
+              const scale = 1 - Math.min(Math.abs(rel) * 0.12, 0.6);
+              const visible = Math.abs(rel) < 3.2;
+
+              s.style.transform = `translateX(calc(-50% + ${tx}px)) translateZ(${tz}px) rotateX(${tilt}deg) translateY(-50%) scale(${scale})`;
+              s.style.zIndex = String(1000 - Math.round(Math.abs(rel) * 100));
+              s.style.opacity = visible ? "1" : "0";
+              s.classList.toggle("gp-active", Math.round(currentFloat) === i);
+              s.classList.toggle("gp-inactive", Math.round(currentFloat) !== i);
+              s.setAttribute(
+                "aria-hidden",
+                (Math.round(currentFloat) !== i).toString()
+              );
+
+              const vid = s.querySelector("video");
+              if (vid) {
+                if (Math.round(currentFloat) === i) {
+                  if (vid.paused) {
+                    const p = vid.play();
+                    if (p && p.catch) p.catch(() => {});
+                  }
+                } else {
+                  if (!vid.paused) {
+                    try {
+                      vid.pause();
+                    } catch (e) {}
+                  }
+                  try {
+                    vid.currentTime = 0;
+                  } catch (e) {}
+                }
+              }
+            });
+
+            Array.from(pager.children).forEach((btn, i) =>
+              btn.classList.toggle("gp-active", Math.round(currentFloat) === i)
+            );
+
+            requestAnimationFrame(renderFrame);
+          }
+
+          let tsx = 0,
+            dtx = 0;
+          root.addEventListener(
+            "touchstart",
+            (e) => {
+              tsx = e.touches[0].clientX;
+              dtx = 0;
+            },
+            { passive: true }
+          );
+          root.addEventListener(
+            "touchmove",
+            (e) => {
+              dtx = e.touches[0].clientX - tsx;
+            },
+            { passive: true }
+          );
+          root.addEventListener("touchend", () => {
+            if (Math.abs(dtx) > 40) {
+              if (dtx < 0) setTarget(current + 1);
+              else setTarget(current - 1);
+              resetAuto();
+            }
+          });
+
+          renderFrame();
+          if (autoEnabled) requestAnimationFrame(autoTick);
+
+          let resizeTimeout = null;
+          window.addEventListener("resize", () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+              cardW = parseFloat(getComputedStyle(stage).width) || cardW;
+              offsetX = Math.max(cardW * 0.58, 100);
+            }, 120);
+          });
+        }
+
+        document.querySelectorAll("[data-carousel]").forEach((root) => {
+          initCarousel(root);
+        });
+
+        (function setupLazyVideos() {
+          const vids = Array.from(document.querySelectorAll("video[data-src]"));
+          if (!vids.length) return;
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const v = entry.target;
+                const src = v.getAttribute("data-src");
+                if (src && !v.getAttribute("src")) {
+                  v.setAttribute("src", src);
+                  v.load();
+                }
+                v.addEventListener("canplay", function onCan() {
+                  const wrap = v.closest(".gp-poster-wrap");
+                  if (wrap) {
+                    const img = wrap.querySelector(".gp-poster-img");
+                    if (img) img.style.opacity = "0";
+                  }
+                  v.removeEventListener("canplay", onCan);
+                });
+                io.unobserve(v);
+              });
+            },
+            { rootMargin: "200px" }
+          );
+          vids.forEach((v) => io.observe(v));
+        })();
+      })();
+    </script>
+  </body>
+</html>
