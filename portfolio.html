@@ -53,6 +53,11 @@
         margin: 0;
         color: #fff;
       }
+      /* Make the page header bolder and centered like the screenshot */
+      .gp-header h1 {
+        text-align: center;
+        font-size: 34px;
+      }
 
       /* Section style */
       section.gp-portfolio-section {
@@ -86,13 +91,15 @@
         justify-content: center;
         align-items: center;
         perspective: 1200px; /* gives depth */
-        margin: 0 auto 28px;
+        margin: 18px auto 30px;
       }
 
       .gp-carousel-stage {
         /* make the stage slightly wider so transformed slides are visible */
         width: calc(var(--w) * 1.6);
         height: calc(var(--h));
+        /* lift the stage visually so slides sit lower like in screenshot */
+        transform: translateY(6px);
         position: relative;
         transform-style: preserve-3d;
         transition: transform 1s cubic-bezier(0.22, 0.9, 0.32, 1);
@@ -107,9 +114,10 @@
         height: 100%;
         transform-origin: center center;
         backface-visibility: hidden;
-        border-radius: 8px;
+        border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 10px 20px rgba(11, 42, 68, 0.18);
+        /* stronger shadow and slight spread to match screenshot */
+        box-shadow: 0 22px 34px rgba(11, 42, 68, 0.22);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -123,8 +131,8 @@
         /* cartwheel rotation: rotateX instead of rotateY */
         transform: rotateX(var(--angle)) translateZ(var(--tz)) translateX(-50%)
           translateY(-50%) scale(var(--scale));
-        transition: transform 900ms cubic-bezier(0.22, 0.9, 0.32, 1),
-          box-shadow 450ms ease, filter 450ms ease, opacity 450ms ease;
+        /* let JS handle frame-by-frame transforms for smooth 60fps animation */
+        transition: box-shadow 220ms ease, filter 220ms ease, opacity 220ms ease;
         will-change: transform, opacity;
       }
 
@@ -134,9 +142,9 @@
       }
       .gp-carousel-slide.gp-active {
         /* reduce the active scale so the center card isn't excessively large */
-        --scale: 0.98;
-        box-shadow: 0 14px 26px rgba(11, 42, 68, 0.22);
-        z-index: 2;
+        --scale: 0.95;
+        box-shadow: 0 26px 44px rgba(11, 42, 68, 0.26);
+        z-index: 3;
       }
       .gp-carousel-slide.gp-inactive {
         --scale: 0.86;
@@ -169,10 +177,12 @@
       .gp-btn {
         background: rgba(5, 38, 59, 0.08);
         border: 0;
-        padding: 8px 12px;
-        border-radius: 6px;
+        padding: 8px 18px;
+        border-radius: 12px;
         cursor: pointer;
         color: #05263b;
+        box-shadow: 0 6px 12px rgba(5, 38, 59, 0.06);
+        font-weight: 600;
       }
       .gp-btn:focus {
         outline: 2px solid rgba(5, 38, 59, 0.12);
@@ -181,19 +191,21 @@
       /* small pager dots */
       .gp-pager {
         display: flex;
-        gap: 8px;
+        gap: 10px;
         justify-content: center;
-        margin-top: 8px;
+        margin-top: 12px;
       }
       .gp-pager button {
-        width: 8px;
-        height: 8px;
+        width: 10px;
+        height: 10px;
         border-radius: 50%;
-        background: rgba(5, 38, 59, 0.15);
+        background: rgba(5, 38, 59, 0.12);
         border: 0;
+        box-shadow: 0 3px 6px rgba(5, 38, 59, 0.08);
       }
       .gp-pager button.gp-active {
         background: #05263b;
+        transform: scale(1.12);
       }
 
       /* Responsive: reduce card size on small screens */
@@ -548,11 +560,11 @@
                 )
               ) ||
               320;
-            let offsetX = Math.max(cardW * 0.65, 120);
+            let offsetX = Math.max(cardW * 0.6, 100);
             let zDepth = 100;
-            let maxTilt = 28;
+            let maxTilt = 24;
             // allow slight reduction of the centered slide via JS (helps override inline transform)
-            const ACTIVE_CENTER_SCALE = 0.98;
+            const ACTIVE_CENTER_SCALE = 0.95;
 
             // build pager
             pager.innerHTML = "";
@@ -651,7 +663,8 @@
                   (currentFloat + continuousSpeed * dt) % SLIDE_COUNT;
                 if (currentFloat < 0) currentFloat += SLIDE_COUNT;
               } else if (!continuous) {
-                currentFloat += (current - currentFloat) * 0.16;
+                // smoother damping for quicker, more natural settling
+                currentFloat += (current - currentFloat) * 0.12;
               }
 
               slides.forEach((s, i) => {
@@ -666,7 +679,8 @@
                 let scale = 1 - Math.min(Math.abs(rel) * 0.12, 0.6);
                 // if the slide is the centered one (rel close to 0) reduce its scale
                 if (Math.abs(rel) < 0.5) scale *= ACTIVE_CENTER_SCALE;
-                const visible = Math.abs(rel) < 3.2;
+                // tighter visibility threshold so distant slides hide earlier
+                const visible = Math.abs(rel) < 2.6;
 
                 s.style.transform = `translateX(calc(-50% + ${tx}px)) translateZ(${tz}px) rotateX(${tilt}deg) translateY(-50%) scale(${scale})`;
                 s.style.zIndex = String(1000 - Math.round(Math.abs(rel) * 100));
@@ -744,7 +758,7 @@
               clearTimeout(resizeTimeout);
               resizeTimeout = setTimeout(() => {
                 cardW = parseFloat(getComputedStyle(stage).width) || cardW;
-                offsetX = Math.max(cardW * 0.58, 100);
+                offsetX = Math.max(cardW * 0.6, 100);
               }, 120);
             });
           }
