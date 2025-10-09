@@ -1,6 +1,29 @@
 // Employa Technologies - Main JavaScript
 document.addEventListener("DOMContentLoaded", function () {
-  // Initialize all functionality
+  // Advanced Section Animations
+  function initSectionAnimations() {
+    const sections = document.querySelectorAll(".animate-on-scroll");
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("animate");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+  }
+
+  // Initialize animations when DOM is loaded
   initMobileMenu();
   initDropdownMenu();
   initScrollAnimations();
@@ -10,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
   initActiveNavigation();
   initScrollToTop();
   initHeaderSpacing();
+  initSectionAnimations();
 
   console.log("Employa Technologies website loaded successfully!");
 });
@@ -61,19 +85,72 @@ function initDropdownMenu() {
   const servicesDropdown = document.getElementById("servicesDropdown");
   const servicesMenu = document.getElementById("servicesMenu");
 
+  console.log("Initializing dropdown:", { servicesDropdown, servicesMenu });
+
   if (servicesDropdown && servicesMenu) {
-    servicesDropdown.addEventListener("click", function () {
+    // Direct click handler - simpler and more reliable
+    servicesDropdown.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      console.log("Services button clicked");
+
+      // Toggle the dropdown visibility
       servicesMenu.classList.toggle("show");
+
+      // Toggle aria-expanded for accessibility and styling
+      const isExpanded = servicesMenu.classList.contains("show");
+      servicesDropdown.setAttribute(
+        "aria-expanded",
+        isExpanded ? "true" : "false"
+      );
+
+      // Rotate dropdown arrow
+      const dropdownArrow = servicesDropdown.querySelector(".dropdown-arrow");
+      if (dropdownArrow) {
+        dropdownArrow.style.transform = isExpanded ? "rotate(180deg)" : "";
+      }
+
+      console.log("Dropdown toggled:", isExpanded);
+    });
+
+    // Touch handler for mobile - use touchend instead of touchstart
+    servicesDropdown.addEventListener("touchend", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      console.log("Services button touched");
+
+      // Toggle the dropdown visibility
+      servicesMenu.classList.toggle("show");
+
+      // Toggle aria-expanded for accessibility and styling
+      const isExpanded = servicesMenu.classList.contains("show");
+      servicesDropdown.setAttribute(
+        "aria-expanded",
+        isExpanded ? "true" : "false"
+      );
+
+      // Rotate dropdown arrow
+      const dropdownArrow = servicesDropdown.querySelector(".dropdown-arrow");
+      if (dropdownArrow) {
+        dropdownArrow.style.transform = isExpanded ? "rotate(180deg)" : "";
+      }
     });
 
     // Close dropdown when clicking outside
     document.addEventListener("click", function (event) {
       if (
         !servicesDropdown.contains(event.target) &&
-        !servicesMenu.contains(event.target)
+        !servicesMenu.contains(event.target) &&
+        servicesMenu.classList.contains("show")
       ) {
         servicesMenu.classList.remove("show");
+        console.log("Dropdown closed by outside click");
       }
+    });
+  } else {
+    console.log("Dropdown elements not found:", {
+      servicesDropdown,
+      servicesMenu,
     });
   }
 }

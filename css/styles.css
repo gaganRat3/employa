@@ -184,9 +184,18 @@ main {
 }
 
 .logo-image {
-  width: 100%;
-  height: auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: contain;
   display: block;
+}
+
+@media (max-width: 480px) {
+  .logo-image {
+    width: 120px !important;
+    height: 40px !important;
+  }
 }
 
 .logo-text {
@@ -258,6 +267,17 @@ main {
   display: flex;
   align-items: center;
   gap: 5px;
+  cursor: pointer;
+}
+
+.dropdown-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-menu.show + .dropdown-toggle .dropdown-arrow,
+.nav-link.dropdown-toggle[aria-expanded="true"] .dropdown-arrow {
+  transform: rotate(180deg);
 }
 
 .dropdown-menu {
@@ -280,6 +300,7 @@ main {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  display: block;
 }
 
 .dropdown-link {
@@ -1360,6 +1381,8 @@ main {
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s ease;
+    margin: 0;
+    padding: 0;
   }
 
   .nav.nav-open {
@@ -1371,17 +1394,38 @@ main {
   .nav-list {
     flex-direction: column;
     gap: 0;
-    padding: 20px 0;
+    padding: 0;
+    margin: 0;
   }
 
   .nav-item {
     width: 100%;
+    margin: 0;
   }
 
   .nav-link {
     display: block;
     padding: 15px 20px;
     border-bottom: 1px solid #eee;
+    margin: 0;
+  }
+
+  .dropdown-toggle {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 15px 20px;
+    margin: 0;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    font-size: inherit;
+    color: inherit;
+    font-family: inherit;
+  }
+
+  .dropdown-toggle:focus {
+    outline: none;
   }
 
   .dropdown-menu {
@@ -1389,6 +1433,42 @@ main {
     box-shadow: none;
     background: var(--light-gray);
     margin: 0;
+    padding: 0;
+    display: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: all 0.3s ease;
+    width: 100%;
+    z-index: 1001;
+  }
+
+  .dropdown-menu.show {
+    display: block !important;
+    animation: slideDown 0.3s ease;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .dropdown-menu li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .dropdown-link {
+    padding: 12px 35px !important;
+    margin: 0;
+    border-bottom: 1px solid #eee;
+    display: block;
   }
 
   .company-name {
@@ -1529,6 +1609,61 @@ main {
     align-items: center;
     gap: 8px;
   }
+}
+
+/* Advanced Section Transitions */
+.animate-on-scroll {
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-on-scroll.animate {
+  opacity: 1;
+}
+
+/* Fade In Up Animation */
+.fade-in-up {
+  transform: translateY(60px);
+}
+
+.fade-in-up.animate {
+  transform: translateY(0);
+}
+
+/* Slide In Left Animation */
+.slide-in-left {
+  transform: translateX(-100px);
+}
+
+.slide-in-left.animate {
+  transform: translateX(0);
+}
+
+/* Slide In Right Animation */
+.slide-in-right {
+  transform: translateX(100px);
+}
+
+.slide-in-right.animate {
+  transform: translateX(0);
+}
+
+/* Fade In Scale Animation */
+.fade-in-scale {
+  transform: scale(0.8);
+}
+
+.fade-in-scale.animate {
+  transform: scale(1);
+}
+
+/* Rotate In Animation */
+.rotate-in {
+  transform: rotate(-10deg) scale(0.8);
+}
+
+.rotate-in.animate {
+  transform: rotate(0deg) scale(1);
 }
 
 /* Hide elements by default for JavaScript reveal */

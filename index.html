@@ -66,17 +66,19 @@
         <div class="container">
           <div class="header-content">
             <div class="logo">
-              <a href="index.html" class="logo-container">
-                <!-- Use the project's SVG logo for crisp scaling and consistent layout -->
-                <div class="logo-circle has-img">
-                  <img
-                    src="images/logo.png"
-                    alt="Employa Technologies logo"
-                    class="logo-image"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='images/logo.svg'"
-                  />
-                </div>
+              <a href="index.html">
+                <img
+                  src="logo/ET.png"
+                  alt="Employa Technologies logo"
+                  class="logo-image"
+                  loading="lazy"
+                  style="
+                    width: 251px;
+                    height: 48px;
+                    border-radius: 8px;
+                    object-fit: contain;
+                  "
+                />
               </a>
             </div>
 
@@ -91,7 +93,7 @@
                     class="nav-link dropdown-toggle"
                     id="servicesDropdown"
                   >
-                    SERVICES ▼
+                    SERVICES <span class="dropdown-arrow">▼</span>
                   </button>
                   <ul class="dropdown-menu" id="servicesMenu">
                     <li>
@@ -156,7 +158,10 @@
     <!-- Main Content -->
     <main>
       <!-- Hero Section -->
-      <section class="hero-section" id="heroSection">
+      <section
+        class="hero-section animate-on-scroll fade-in-up"
+        id="heroSection"
+      >
         <div class="hero-background">
           <div class="floating-shapes">
             <div class="shape shape-1"></div>
@@ -258,7 +263,10 @@
       </section>
 
       <!-- Services Section -->
-      <section class="services-section section-spacing" id="servicesSection">
+      <section
+        class="services-section section-spacing animate-on-scroll slide-in-left"
+        id="servicesSection"
+      >
         <div class="container">
           <div class="section-header js-animate" id="servicesHeader">
             <h2 class="section-title">Our Expertise</h2>
@@ -344,7 +352,10 @@
       </section>
 
       <!-- Process Section -->
-      <section class="process-section section-spacing" id="processSection">
+      <section
+        class="process-section section-spacing animate-on-scroll fade-in-scale"
+        id="processSection"
+      >
         <div class="container">
           <div class="section-header js-animate">
             <h2 class="section-title">How We Work</h2>
