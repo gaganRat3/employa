@@ -27,47 +27,101 @@
   </head>
   <body>
     <!-- Header -->
-    <header class="header">
-      <nav class="navbar">
+    <header class="header" id="header">
+      <!-- Top Bar -->
+
+      <!-- Main Header -->
+      <div class="main-header">
         <div class="container">
-          <div class="nav-brand">
-            <a href="index.html" class="logo">
-              <span class="logo-text">Employa</span>
-              <span class="logo-subtitle">Technologies</span>
-            </a>
-          </div>
-
-          <div class="nav-menu" id="navMenu">
-            <ul class="nav-list">
-              <li class="nav-item">
-                <a href="index.html" class="nav-link">Home</a>
-              </li>
-              <li class="nav-item">
-                <a href="services.html" class="nav-link">Services</a>
-              </li>
-              <li class="nav-item">
-                <a href="portfolio.html" class="nav-link">Portfolio</a>
-              </li>
-              <li class="nav-item">
-                <a href="pricing.html" class="nav-link">Pricing</a>
-              </li>
-              <li class="nav-item">
-                <a href="contact.html" class="nav-link active">Contact</a>
-              </li>
-            </ul>
-
-            <div class="nav-buttons">
-              <a href="#quote" class="btn btn-primary">Get Quote</a>
+          <div class="header-content">
+            <div class="logo">
+              <a href="index.html">
+                <img
+                  src="logo/ET.png"
+                  alt="Employa Technologies logo"
+                  class="logo-image"
+                  loading="lazy"
+                  style="
+                    width: 251px;
+                    height: 48px;
+                    border-radius: 8px;
+                    object-fit: contain;
+                  "
+                />
+              </a>
             </div>
-          </div>
 
-          <div class="mobile-menu-toggle" id="mobileMenuToggle">
-            <span></span>
-            <span></span>
-            <span></span>
+            <!-- Navigation -->
+            <nav class="nav" id="nav">
+              <ul class="nav-list">
+                <li class="nav-item">
+                  <a href="index.html" class="nav-link">HOME</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <button
+                    class="nav-link dropdown-toggle"
+                    id="servicesDropdown"
+                  >
+                    SERVICES <span class="dropdown-arrow">▼</span>
+                  </button>
+                  <ul class="dropdown-menu" id="servicesMenu">
+                    <li>
+                      <a href="services.html" class="dropdown-link"
+                        >All Services</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#startup-consultancy"
+                        class="dropdown-link"
+                        >Startup Consultancy</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#startup-funding"
+                        class="dropdown-link"
+                        >Startup Funding</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="services.html#office-computerization"
+                        class="dropdown-link"
+                        >Office Computerization</a
+                      >
+                    </li>
+                    <li>
+                      <a href="services.html#it-security" class="dropdown-link"
+                        >IT Security</a
+                      >
+                    </li>
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a href="portfolio.html" class="nav-link">PORTFOLIO</a>
+                </li>
+                <li class="nav-item">
+                  <a href="pricing.html" class="nav-link">PRICING</a>
+                </li>
+                <li class="nav-item">
+                  <a href="contact.html" class="nav-link active">CONTACT US</a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <!-- Search Icon -->
+            <div class="search-icon">🔍</div>
           </div>
         </div>
-      </nav>
+      </div>
     </header>
 
     <!-- Contact Page Content -->

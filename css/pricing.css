@@ -13,6 +13,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
+  align-items: stretch; /* ensure grid items stretch to same height */
 }
 
 .pricing-card {
@@ -23,6 +24,8 @@
   transition: all 0.3s ease;
   cursor: pointer;
   position: relative;
+  display: flex;
+  flex-direction: column; /* make card a column flex so body can grow */
 }
 
 .pricing-card:hover,
@@ -90,6 +93,10 @@
 
 .pricing-body {
   padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* push button to bottom */
+  flex: 1 1 auto;
 }
 
 .features-list {
@@ -121,6 +128,8 @@
   border-radius: 8px;
   transition: all 0.3s ease;
   cursor: pointer;
+  align-self: stretch; /* ensure button stretches to full card width */
+  margin-top: 12px;
 }
 
 /* Button color variants */
@@ -363,5 +372,157 @@
 
   .faq-question {
     font-size: 16px;
+  }
+}
+
+/* ERP & Software Services Section */
+.erp-services-section {
+  background: linear-gradient(180deg, #ffffff 0%, #f3fbff 100%);
+}
+.erp-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+.erp-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(11, 42, 68, 0.08);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+  display: flex;
+  flex-direction: column;
+}
+.erp-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 48px rgba(11, 42, 68, 0.12);
+}
+.erp-card-media {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 152, 219, 0.06),
+    rgba(46, 204, 113, 0.03)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+}
+.erp-card-media img {
+  max-width: 160px;
+  height: auto;
+  display: block;
+}
+.erp-card-body {
+  padding: 22px 20px 26px 20px;
+  text-align: center;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.erp-title {
+  font-size: 20px;
+  color: #05263b;
+  margin: 6px 0 12px 0;
+  font-weight: 800;
+}
+.erp-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  color: #355a6b;
+}
+.erp-features li {
+  margin: 6px 0;
+  font-weight: 600;
+}
+.erp-footer {
+  color: #0b66a3;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .erp-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SIEM, AV & Other Software Section */
+.software-suite-section {
+  background: linear-gradient(180deg, #ffffff 0%, #f3fbff 100%);
+}
+.software-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+  align-items: stretch;
+  margin-top: 20px;
+}
+.software-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(11, 42, 68, 0.08);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+  display: flex;
+  flex-direction: column;
+}
+.software-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 48px rgba(11, 42, 68, 0.12);
+}
+.software-media {
+  background: linear-gradient(
+    135deg,
+    rgba(52, 152, 219, 0.06),
+    rgba(46, 204, 113, 0.03)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px;
+}
+.software-media img {
+  max-width: 160px;
+  height: auto;
+  display: block;
+}
+.software-body {
+  padding: 22px 20px 26px 20px;
+  text-align: center;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.software-title {
+  font-size: 20px;
+  color: #05263b;
+  margin: 6px 0 12px 0;
+  font-weight: 800;
+}
+.software-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px 0;
+  color: #355a6b;
+}
+.software-features li {
+  margin: 6px 0;
+  font-weight: 600;
+}
+.software-footer {
+  color: #0b66a3;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .software-cards-grid {
+    grid-template-columns: 1fr;
   }
 }

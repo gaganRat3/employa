@@ -32,6 +32,10 @@
         font-family: Inter, Segoe UI, Arial, sans-serif;
         background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
         color: #0b2a44;
+        /* Prevent horizontal scrolling on small/mobile viewports while
+           preserving 3D transforms and animations used by the carousel. */
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
       }
       .gp-container {
         width: 100%;
@@ -238,6 +242,10 @@
       .gp-container .js-animate {
         opacity: 1 !important;
         transform: translateY(0) !important;
+      }
+      .gp-carousel-slide[aria-hidden="true"] {
+        opacity: 0; /* Change this from 0.75 to 0 */
+        filter: grayscale(0.05);
       }
     </style>
   </head>
